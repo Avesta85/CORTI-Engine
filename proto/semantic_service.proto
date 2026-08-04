@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package semantic.v1;
+
+option go_package = "services/api_server/gen/pb/semanticpb;semanticpb";
+
+// ingestfile
+message IngestFileRequest {
+  string task_id = 1;
+  string raw_content = 2;
+  int32 permission_level = 3;
+}
+
+message IngestFileResponse {
+  int32 status_code = 1;
+  int32 processed_chunks = 2;
+}
+
+// getcontext
+message GetContextRequest {
+  string task_id = 1;
+  string query_content = 2;
+  int32 permission_level = 3;
+}
+message GetContextResponse {
+  string raw_context = 1;
+}
+
+//processquery
+
+message ProcessQueryRequest {
+  string task_id = 1;
+  string user_query = 2;
+  int32 permission_level = 3;
+}
+
+message ProcessQueryResponse {
+  string token = 1;
+  bool is_finished = 2;
+}
+
+// service
+service SemanticService {
+  rpc IngestFile(IngestFileRequest) returns (IngestFileResponse);
+
+  rpc GetContext(GetContextRequest) returns (GetContextResponse);
+
+  rpc ProcessQuery(ProcessQueryRequest) returns (stream ProcessQueryResponse);
+}

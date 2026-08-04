@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package agent.v1;
+
+option go_package = "services/api_server/gen/pb/agentpb;agentpb";
+
+// ASK
+
+message AskRequest {
+  string prompt = 1;
+  string model_name = 2;
+}
+
+message AskResponse {
+  string token = 1;
+  bool is_finished = 2;
+}
+
+service AgentService {
+  rpc Ask(AskRequest) returns (stream AskResponse);
+}
