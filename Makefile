@@ -1,33 +1,33 @@
 .PHONY: proto clean
 
 proto:
-	@echo "Generating Go and Python gRPC code..."
-
-	mkdir -p services/semantic_service/gen
-	touch services/semantic_service/gen/__init__.py
-
-	mkdir -p services/agent_service/gen
-	touch services/agent_service/gen/__init__.py
+	@echo "Generating centralized Go and Python gRPC packages..."
+	
+	mkdir -p pkg/gen/go/semanticpb
+	mkdir -p pkg/gen/python/agentpb
+	mkdir -p pkg/gen/python/semanticpb
 
 	protoc -Iproto \
-		--go_out=. \
-		--go-grpc_out=. \
-		proto/*.proto
+		--go_out=pkg/gen/go/semanticpb --go_opt=paths=source_relative \
+		--go-grpc_out=pkg/gen/go/semanticpb --go-grpc_opt=paths=source_relative \
+		proto/semantic_service.proto
 
 	python3 -m grpc_tools.protoc -Iproto \
-			--python_out=services/semantic_service/gen \
-			--pyi_out=services/semantic_service/gen \
-			--grpc_python_out=services/semantic_service/gen \
-			proto/semantic_service.proto
+		--python_out=pkg/gen/python/agentpb \
+		--pyi_out=pkg/gen/python/agentpb \
+		--grpc_python_out=pkg/gen/python/agentpb \
+		proto/agent_service.proto
 
 	python3 -m grpc_tools.protoc -Iproto \
-			--python_out=services/agent_service/gen \
-			--pyi_out=services/agent_service/gen \
-			--grpc_python_out=services/agent_service/gen \
-			proto/agent_service.proto
+		--python_out=pkg/gen/python/semanticpb \
+		--pyi_out=pkg/gen/python/semanticpb \
+		--grpc_python_out=pkg/gen/python/semanticpb \
+		proto/semantic_service.proto
+
+	touch pkg/gen/python/__init__.py
+	touch pkg/gen/python/agentpb/__init__.py
+	touch pkg/gen/python/semanticpb/__init__.py
 
 clean:
-	@echo "Cleaning generated files..."
-	rm -rf services/api_server/gen
-	find services/semantic_service/gen/ -type f ! -name 'setup.py' -delete
-	find services/agent_service/gen/ -type f ! -name 'setup.py' -delete
+	@echo "Cleaning generated packages..."
+	rm -rf pkg/gen

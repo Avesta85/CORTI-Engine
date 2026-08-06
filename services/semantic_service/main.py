@@ -1,10 +1,25 @@
+import sys
+import os
+
+
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_GEN = os.path.abspath(os.path.join(CURRENT_DIR, "..", "..", "pkg", "gen", "python"))
+
+
+GEN_PATHS = [
+    BASE_GEN,
+    os.path.join(BASE_GEN, "semanticpb"),
+    os.path.join(BASE_GEN, "agentpb"),
+]
+
+for p in GEN_PATHS:
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
 import concurrent.futures
 import grpc
-
-import semantic_service_pb2_grpc as pb2_grpc
 from handlers.semantic_handler import SemanticHandler
-
-
+import semantic_service_pb2_grpc as pb2_grpc
 def serve():
     
     executor = concurrent.futures.ThreadPoolExecutor(max_workers=10)
