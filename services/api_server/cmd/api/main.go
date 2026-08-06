@@ -1,51 +1,46 @@
-package api
+package main
 
 import (
-	"CortiEngin/services/api_server/internal/clients"
-	"CortiEngin/services/api_server/internal/handlers"
-	"CortiEngin/services/api_server/internal/server"
+	"CortiEngin/services/api_server/internal/app"
+	"CortiEngin/services/api_server/internal/config"
 	"context"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 )
 
 func main() {
 
-	semantic_client, err := clients.NewSemanticClient()
+	cfg := config.Load()
+
+	application, err := app.New(cfg)
 
 	if err != nil {
-		log.Fatalf("failed to connect to semantic service: %v", err)
+		log.Fatalf("failed to initialize app: %v", err)
 	}
-	defer semantic_client.Close()
 
-	semantic_handler := handlers.NewSemanticHandler(semantic_client)
-	mux := server.BuildMux(semantic_handler)
-
-	srv := server.BuildServer(":8080", mux)
+	defer application.Close()
 
 	go func() {
-		log.Println("server starting on :8080")
-		if err := srv.Run(); err != nil && err != http.ErrServerClosed {
+		log.Printf("server starting on %s", cfg.HTTPAddr)
+		if err := application.Server.Run(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("server error: %v", err)
 		}
 	}()
 
 	quit := make(chan os.Signal, 1)
-
 	signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
 	<-quit
 
 	log.Println("shutting down server...")
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+
+	ctx, cancel := context.WithTimeout(context.Background(), cfg.ShutdownTimeout)
 	defer cancel()
 
-	if err := srv.Shutdown(ctx); err != nil {
+	if err := application.Server.Shutdown(ctx); err != nil {
 		log.Printf("shutdown error: %v", err)
 	}
-
 	log.Println("server stopped")
 }

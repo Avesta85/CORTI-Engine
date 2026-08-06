@@ -15,8 +15,8 @@ type SemanticClient struct {
 	conn   *grpc.ClientConn
 }
 
-func NewSemanticClient() (*SemanticClient, error) {
-	addr := "localhost:50085"
+func NewSemanticClient(sematnic_service_addr string) (*SemanticClient, error) {
+	addr := sematnic_service_addr
 
 	conn, err := grpc.NewClient(
 		addr,

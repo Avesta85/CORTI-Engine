@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"CortiEngin/services/api_server/internal/clients"
+	"CortiEngin/services/api_server/internal/idgen"
 	"CortiEngin/services/api_server/internal/server"
 	"encoding/json"
 	"fmt"
@@ -59,7 +60,7 @@ func (h *SemanticHandler) IngestFileHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	task_id := "123"
+	task_id := idgen.NewTaskID()
 	permission_level := int32(0)
 	response, err := h.client.IngestFile(r.Context(), task_id, req.Content, permission_level)
 
@@ -88,7 +89,7 @@ func (h *SemanticHandler) GetContextHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	task_id := "123"
+	task_id := idgen.NewTaskID()
 	permission_level := int32(0)
 	response, err := h.client.GetContext(r.Context(), task_id, req.UserQuery, permission_level)
 
@@ -126,7 +127,7 @@ func (h *SemanticHandler) ProcessQueryHandler(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	task_id := "123"
+	task_id := idgen.NewTaskID()
 	permission_level := int32(0)
 	stream, err := h.client.ProcessQuery(r.Context(), task_id, req.UserQuery, permission_level)
 
