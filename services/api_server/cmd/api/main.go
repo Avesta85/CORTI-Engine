@@ -1,8 +1,8 @@
 package main
 
 import (
-	"CortiEngin/services/api_server/internal/app"
-	"CortiEngin/services/api_server/internal/config"
+	"CortiEngine/services/api_server/internal/app"
+	"CortiEngine/services/api_server/internal/config"
 	"context"
 	"log"
 	"net/http"

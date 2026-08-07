@@ -1,4 +1,4 @@
-module CortiEngin
+module CortiEngine
 
 go 1.25.0
 

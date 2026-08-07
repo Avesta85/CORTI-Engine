@@ -1,9 +1,8 @@
 package handlers
 
 import (
-	"CortiEngin/services/api_server/internal/clients"
-	"CortiEngin/services/api_server/internal/idgen"
-	"CortiEngin/services/api_server/internal/server"
+	"CortiEngine/services/api_server/internal/server"
+	"CortiEngine/services/api_server/internal/service"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,17 +11,19 @@ import (
 )
 
 type SemanticHandler struct {
-	client *clients.SemanticClient
+	semantic_service service.SemanticService
 }
 
 // constructor
-func NewSemanticHandler(client *clients.SemanticClient) *SemanticHandler {
-	return &SemanticHandler{client: client}
+func NewSemanticHandler(svc service.SemanticService) *SemanticHandler {
+	return &SemanticHandler{semantic_service: svc}
 }
 
 // route
 func (h *SemanticHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /v1/corti/agent/ask", h.ProcessQueryHandler)
+	mux.HandleFunc("POST /v1/corti/memory/ingest", h.IngestFileHandler)
+	mux.HandleFunc("POST /v1/corti/memory/context", h.GetContextHandler)
 }
 
 // json template
@@ -60,16 +61,17 @@ func (h *SemanticHandler) IngestFileHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	task_id := idgen.NewTaskID()
-	permission_level := int32(0)
-	response, err := h.client.IngestFile(r.Context(), task_id, req.Content, permission_level)
+	// service
+	task_id, response, err := h.semantic_service.IngestFile(r.Context(), req.Content)
+
+	//response_status_code:= response.StatusCode
 
 	if err != nil {
-		log.Printf("Ingetsting file error: %v", err)
-		server.RespondError(w, http.StatusInternalServerError, "failed to ingest file ")
+		respondServiceError(w, err, "failed to ingest file")
 		return
 	}
 
+	// encode
 	server.RespondJSON(w, http.StatusCreated, IngestFileResponseJSON{
 		TaskID:          task_id,
 		ProcessedChunks: response.ProcessedChunks,
@@ -89,13 +91,10 @@ func (h *SemanticHandler) GetContextHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	task_id := idgen.NewTaskID()
-	permission_level := int32(0)
-	response, err := h.client.GetContext(r.Context(), task_id, req.UserQuery, permission_level)
+	_, response, err := h.semantic_service.GetContext(r.Context(), req.UserQuery)
 
 	if err != nil {
-		log.Printf("Getting context error: %v", err)
-		server.RespondError(w, http.StatusInternalServerError, "failed to fetching context file ")
+		respondServiceError(w, err, "failed to get context")
 		return
 	}
 
@@ -127,13 +126,10 @@ func (h *SemanticHandler) ProcessQueryHandler(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	task_id := idgen.NewTaskID()
-	permission_level := int32(0)
-	stream, err := h.client.ProcessQuery(r.Context(), task_id, req.UserQuery, permission_level)
+	_, stream, err := h.semantic_service.ProcessQuery(r.Context(), req.UserQuery)
 
 	if err != nil {
-		log.Printf("ProcessQuery error: %v", err)
-		server.RespondError(w, http.StatusInternalServerError, "failed to process query")
+		respondServiceError(w, err, "failed to Process query")
 		return
 	}
 

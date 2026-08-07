@@ -1,10 +1,11 @@
 package app
 
 import (
-	"CortiEngin/services/api_server/internal/clients"
-	"CortiEngin/services/api_server/internal/config"
-	"CortiEngin/services/api_server/internal/handlers"
-	"CortiEngin/services/api_server/internal/server"
+	"CortiEngine/services/api_server/internal/clients"
+	"CortiEngine/services/api_server/internal/config"
+	"CortiEngine/services/api_server/internal/handlers"
+	"CortiEngine/services/api_server/internal/server"
+	"CortiEngine/services/api_server/internal/service"
 )
 
 type App struct {
@@ -18,7 +19,8 @@ func New(cfg *config.Config) (*App, error) {
 		return nil, err
 	}
 
-	semantic_handler := handlers.NewSemanticHandler(sematic_client)
+	semantic_service := service.NewSemanticService(sematic_client)
+	semantic_handler := handlers.NewSemanticHandler(semantic_service)
 
 	mux := server.BuildMux(semantic_handler)
 

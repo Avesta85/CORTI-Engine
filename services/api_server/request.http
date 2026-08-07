@@ -1,0 +1,23 @@
+### Process Query
+POST http://localhost:8080/v1/corti/agent/ask
+Content-Type: application/json
+
+{
+  "user_query": "say 200 word poems"
+}
+
+### Ingest File
+POST http://localhost:8080/v1/corti/memory/ingest
+Content-Type: application/json
+
+{
+  "content": "این یک متن نمونه است"
+}
+
+### Get Context
+POST http://localhost:8080/v1/corti/memory/context
+Content-Type: application/json
+
+{
+  "user_query": "چیزی درباره X بگو"
+}

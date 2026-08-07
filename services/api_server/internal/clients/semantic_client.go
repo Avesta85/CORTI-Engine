@@ -1,7 +1,7 @@
 package clients
 
 import (
-	pb "CortiEngin/pkg/gen/go/semanticpb"
+	pb "CortiEngine/pkg/gen/go/semanticpb"
 	"context"
 	"fmt"
 	"log"
