@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16semantic_service.proto\x12\x0bsemantic.v1\"S\n\x11IngestFileRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12\x13\n\x0braw_content\x18\x02 \x01(\t\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\"C\n\x12IngestFileResponse\x12\x13\n\x0bstatus_code\x18\x01 \x01(\x05\x12\x18\n\x10processed_chunks\x18\x02 \x01(\x05\"U\n\x11GetContextRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12\x15\n\rquery_content\x18\x02 \x01(\t\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\")\n\x12GetContextResponse\x12\x13\n\x0braw_context\x18\x01 \x01(\t\"T\n\x13ProcessQueryRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12\x12\n\nuser_query\x18\x02 \x01(\t\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\":\n\x14ProcessQueryResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x13\n\x0bis_finished\x18\x02 \x01(\x08\x32\x86\x02\n\x0fSemanticService\x12M\n\nIngestFile\x12\x1e.semantic.v1.IngestFileRequest\x1a\x1f.semantic.v1.IngestFileResponse\x12M\n\nGetContext\x12\x1e.semantic.v1.GetContextRequest\x1a\x1f.semantic.v1.GetContextResponse\x12U\n\x0cProcessQuery\x12 .semantic.v1.ProcessQueryRequest\x1a!.semantic.v1.ProcessQueryResponse0\x01\x42\x32Z0services/api_server/gen/pb/semanticpb;semanticpbb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16semantic_service.proto\x12\x0bsemantic.v1\"G\n\x0e\x46ileAttachment\x12\x11\n\tfile_name\x18\x01 \x01(\t\x12\x11\n\tmime_type\x18\x02 \x01(\t\x12\x0f\n\x07\x63ontent\x18\x03 \x01(\x0c\"i\n\x11IngestFileRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12)\n\x04\x66ile\x18\x02 \x01(\x0b\x32\x1b.semantic.v1.FileAttachment\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\"L\n\x12IngestFileResponse\x12\x1c\n\x14semantic_status_code\x18\x01 \x01(\x05\x12\x18\n\x10processed_chunks\x18\x02 \x01(\x05\"\x87\x01\n\x11GetContextRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12\x15\n\rquery_content\x18\x02 \x01(\t\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\x12\x30\n\x0b\x61ttachments\x18\x04 \x03(\x0b\x32\x1b.semantic.v1.FileAttachment\")\n\x12GetContextResponse\x12\x13\n\x0braw_context\x18\x01 \x01(\t\"\x86\x01\n\x13ProcessQueryRequest\x12\x0f\n\x07task_id\x18\x01 \x01(\t\x12\x12\n\nuser_query\x18\x02 \x01(\t\x12\x18\n\x10permission_level\x18\x03 \x01(\x05\x12\x30\n\x0b\x61ttachments\x18\x04 \x03(\x0b\x32\x1b.semantic.v1.FileAttachment\":\n\x14ProcessQueryResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x13\n\x0bis_finished\x18\x02 \x01(\x08\x32\x86\x02\n\x0fSemanticService\x12M\n\nIngestFile\x12\x1e.semantic.v1.IngestFileRequest\x1a\x1f.semantic.v1.IngestFileResponse\x12M\n\nGetContext\x12\x1e.semantic.v1.GetContextRequest\x1a\x1f.semantic.v1.GetContextResponse\x12U\n\x0cProcessQuery\x12 .semantic.v1.ProcessQueryRequest\x1a!.semantic.v1.ProcessQueryResponse0\x01\x42\x32Z0services/api_server/gen/pb/semanticpb;semanticpbb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,18 +32,20 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'semantic_service_pb2', _glo
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z0services/api_server/gen/pb/semanticpb;semanticpb'
-  _globals['_INGESTFILEREQUEST']._serialized_start=39
-  _globals['_INGESTFILEREQUEST']._serialized_end=122
-  _globals['_INGESTFILERESPONSE']._serialized_start=124
-  _globals['_INGESTFILERESPONSE']._serialized_end=191
-  _globals['_GETCONTEXTREQUEST']._serialized_start=193
-  _globals['_GETCONTEXTREQUEST']._serialized_end=278
-  _globals['_GETCONTEXTRESPONSE']._serialized_start=280
-  _globals['_GETCONTEXTRESPONSE']._serialized_end=321
-  _globals['_PROCESSQUERYREQUEST']._serialized_start=323
-  _globals['_PROCESSQUERYREQUEST']._serialized_end=407
-  _globals['_PROCESSQUERYRESPONSE']._serialized_start=409
-  _globals['_PROCESSQUERYRESPONSE']._serialized_end=467
-  _globals['_SEMANTICSERVICE']._serialized_start=470
-  _globals['_SEMANTICSERVICE']._serialized_end=732
+  _globals['_FILEATTACHMENT']._serialized_start=39
+  _globals['_FILEATTACHMENT']._serialized_end=110
+  _globals['_INGESTFILEREQUEST']._serialized_start=112
+  _globals['_INGESTFILEREQUEST']._serialized_end=217
+  _globals['_INGESTFILERESPONSE']._serialized_start=219
+  _globals['_INGESTFILERESPONSE']._serialized_end=295
+  _globals['_GETCONTEXTREQUEST']._serialized_start=298
+  _globals['_GETCONTEXTREQUEST']._serialized_end=433
+  _globals['_GETCONTEXTRESPONSE']._serialized_start=435
+  _globals['_GETCONTEXTRESPONSE']._serialized_end=476
+  _globals['_PROCESSQUERYREQUEST']._serialized_start=479
+  _globals['_PROCESSQUERYREQUEST']._serialized_end=613
+  _globals['_PROCESSQUERYRESPONSE']._serialized_start=615
+  _globals['_PROCESSQUERYRESPONSE']._serialized_end=673
+  _globals['_SEMANTICSERVICE']._serialized_start=676
+  _globals['_SEMANTICSERVICE']._serialized_end=938
 # @@protoc_insertion_point(module_scope)

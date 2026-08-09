@@ -3,12 +3,11 @@ package handlers
 import (
 	"CortiEngine/services/api_server/internal/server"
 	"CortiEngine/services/api_server/internal/service"
-	"encoding/json"
-	"fmt"
-	"io"
-	"log"
 	"net/http"
 )
+
+// Const
+const MAX_UPLOAD_MEMORY = 10 << 20
 
 type SemanticHandler struct {
 	semantic_service service.SemanticService
@@ -54,15 +53,18 @@ func (h *SemanticHandler) IngestFileHandler(w http.ResponseWriter, r *http.Reque
 
 	// decode
 
-	var req IngestFileRequestJSON
+	if err := r.ParseMultipartForm(MAX_UPLOAD_MEMORY); err != nil {
+		server.RespondError(w, http.StatusBadRequest, "invalid multipart form")
+	}
 
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		server.RespondError(w, http.StatusBadRequest, "content is required")
+	file, err := readSingleFile(r, "file")
+	if err != nil {
+		server.RespondError(w, http.StatusBadRequest, "file is required")
 		return
 	}
 
 	// service
-	task_id, response, err := h.semantic_service.IngestFile(r.Context(), req.Content)
+	task_id, response, err := h.semantic_service.IngestFile(r.Context(), file)
 
 	//response_status_code:= response.StatusCode
 
@@ -82,16 +84,29 @@ func (h *SemanticHandler) GetContextHandler(w http.ResponseWriter, r *http.Reque
 
 	defer r.Body.Close()
 
-	// decode
-
-	var req GetContextRequestJSON
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		server.RespondError(w, http.StatusBadRequest, "user query is required")
+	if err := r.ParseMultipartForm(MAX_UPLOAD_MEMORY); err != nil {
+		server.RespondError(w, http.StatusBadRequest, "invalid multipart form")
 		return
 	}
 
-	_, response, err := h.semantic_service.GetContext(r.Context(), req.UserQuery)
+	userQuery := r.FormValue("user_query")
+	if userQuery == "" {
+		server.RespondError(w, http.StatusBadRequest, "user_query is required")
+		return
+	}
+
+	var attachments []service.FileInput
+	if r.MultipartForm != nil {
+		headers := r.MultipartForm.File["attachments"]
+		files, err := readMultipleFiles(headers)
+		if err != nil {
+			server.RespondError(w, http.StatusBadRequest, "failed to read attachments")
+			return
+		}
+		attachments = files
+	}
+
+	_, response, err := h.semantic_service.GetContext(r.Context(), userQuery, attachments)
 
 	if err != nil {
 		respondServiceError(w, err, "failed to get context")
@@ -106,47 +121,36 @@ func (h *SemanticHandler) GetContextHandler(w http.ResponseWriter, r *http.Reque
 func (h *SemanticHandler) ProcessQueryHandler(w http.ResponseWriter, r *http.Request) {
 	defer r.Body.Close()
 
-	//decode
+	if err := r.ParseMultipartForm(MAX_UPLOAD_MEMORY); err != nil {
+		server.RespondError(w, http.StatusBadRequest, "invalid multipart form")
+		return
+	}
 
-	var req ProcessQueryRequestJSON
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	userQuery := r.FormValue("user_query")
+	if userQuery == "" {
 		server.RespondError(w, http.StatusBadRequest, "user_query is required")
 		return
 	}
 
-	w.Header().Set("Content-type", "text/plain; charset=utf-8")
-	w.Header().Set("Cache-Control", "no-cache")
-	w.Header().Set("Connection", "keep-alive")
-
-	flusher, ok := w.(http.Flusher)
-
-	if !ok {
-		server.RespondError(w, http.StatusInternalServerError, "streaming not supported")
-		return
+	var attachments []service.FileInput
+	if r.MultipartForm != nil {
+		headers := r.MultipartForm.File["attachments"]
+		files, err := readMultipleFiles(headers)
+		if err != nil {
+			server.RespondError(w, http.StatusBadRequest, "failed to read attachments")
+			return
+		}
+		attachments = files
 	}
 
-	_, stream, err := h.semantic_service.ProcessQuery(r.Context(), req.UserQuery)
+	_, response, err := h.semantic_service.GetContext(r.Context(), userQuery, attachments)
 
 	if err != nil {
-		respondServiceError(w, err, "failed to Process query")
+		respondServiceError(w, err, "failed to get context")
 		return
 	}
 
-	for {
-		resp, err := stream.Recv()
-		if err == io.EOF {
-			break
-		}
-
-		if err != nil {
-			log.Printf("stream error: %v", err)
-			fmt.Fprint(w, "\n[stream error]")
-			flusher.Flush()
-			break
-		}
-
-		fmt.Fprint(w, resp.GetToken())
-		flusher.Flush()
-	}
+	server.RespondJSON(w, http.StatusOK, GetContextResponseJSON{
+		RawContext: response.RawContext,
+	})
 }

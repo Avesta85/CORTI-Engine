@@ -4,6 +4,16 @@ from typing import ClassVar as _ClassVar, Optional as _Optional
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class FileAttachment(_message.Message):
+    __slots__ = ("file_name", "mime_type", "content")
+    FILE_NAME_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    file_name: str
+    mime_type: str
+    content: bytes
+    def __init__(self, file_name: _Optional[str] = ..., mime_type: _Optional[str] = ..., content: _Optional[bytes] = ...) -> None: ...
+
 class AskRequest(_message.Message):
     __slots__ = ("prompt", "model_name")
     PROMPT_FIELD_NUMBER: _ClassVar[int]

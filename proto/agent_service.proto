@@ -4,8 +4,14 @@ package agent.v1;
 
 option go_package = "services/api_server/gen/pb/agentpb;agentpb";
 
-// ASK
+// file message
 
+message FileAttachment {
+  string file_name = 1;
+  string mime_type = 2;
+  bytes content = 3;
+}
+// ASK
 message AskRequest {
   string prompt = 1;
   string model_name = 2;
