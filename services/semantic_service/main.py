@@ -17,13 +17,16 @@ for p in GEN_PATHS:
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from dotenv import load_dotenv
+load_dotenv()
+
 import concurrent.futures
 import grpc
-from handlers.semantic_handler import SemanticHandler
+from handlers.api_server_handler import SemanticHandler
 import semantic_service_pb2_grpc as pb2_grpc
 from core.chunker import FixedSizeChunker
 from adapters.embedder_adapter import EmbedderAdapter
-
+from adapters.minio_addapter import MinIOAdapter
 from core.ingestion_service import IngestionService
 def serve():
     
@@ -44,15 +47,5 @@ def serve():
     
     
 if __name__ == "__main__":
-    #serve()
-    
-    s_chunker = FixedSizeChunker()
-    embedder = EmbedderAdapter()
-    ingestion_service = IngestionService(s_chunker , embedder)
-    
-    with open("/run/media/avesta/sam/Project/CORT-Engine/text_for_test/text1.txt") as f:
-    
-        file_1 = f.read()
-        print(ingestion_service._process_document(file_1))
-    
+    serve()
     

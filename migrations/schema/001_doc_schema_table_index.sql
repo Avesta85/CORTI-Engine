@@ -1,6 +1,17 @@
 CREATE EXTENSION IF NOT EXISTS vector;
 
 
+/*
+ * permission level :
+ * 
+ * 0 -> lowest level
+ * 
+ * 999 -> admin
+ * 
+ * 
+ * 
+ */
+
 
 -- document schema
 CREATE SCHEMA IF NOT EXISTS doc;
@@ -14,7 +25,6 @@ CREATE TABLE IF NOT EXISTS doc.documents (
     mime_type VARCHAR(100) NOT NULL,
     permission_level INT NOT NULL DEFAULT 0,
     status VARCHAR(32) NOT NULL DEFAULT 'PENDING',
-    total_chunked_number INT NOT NULL DEFAULT 0,
     metadata JSONB,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -64,7 +74,10 @@ CREATE TABLE IF NOT EXISTS doc.chunks (
     CONSTRAINT fk_chunks_parent_chunk_id 
         FOREIGN KEY (parent_chunk_id) 
         REFERENCES doc.chunks(chunk_id) 
-        ON DELETE SET NULL
+        ON DELETE SET NULL,
+        
+    CONSTRAINT uq_chunks_doc_id_chunk_index
+    	UNIQUE (document_id , chunk_index)
 );
 
 
