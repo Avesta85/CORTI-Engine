@@ -96,7 +96,6 @@ $$;
 CREATE OR REPLACE FUNCTION doc.fn_update_document_status(
     p_document_id BIGINT,
     p_status VARCHAR(32),
-    p_total_chunked_number INT DEFAULT 0
 )
 RETURNS VOID
 LANGUAGE plpgsql
