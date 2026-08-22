@@ -1,5 +1,7 @@
+import datetime
 import io
 import os
+from typing import Tuple
 from minio import Minio
 from minio.error import S3Error
 
@@ -29,25 +31,58 @@ class MinIOAdapter:
         if not self.client.bucket_exists(self.bucket_name):
             self.client.make_bucket(self.bucket_name)
             
+    
+    def generate_object_path(self, content_hash: str , original_filename:str)-> str:
+        _, ext = os.path.splitext(original_filename)
+        ext = ext.lower() if ext else ""
             
-    def upload_raw_file(self, object_name: str , file_bytes: bytes , contetn_type :str = "application/octet-stream") -> str:
-        data_stream = io.BytesIO(file_bytes)
-        size = len(file_bytes)
+        prefix_1 = content_hash[:2]
+        prefix_2 = content_hash[2:4]
+    
+        return f"documents/{prefix_1}/{prefix_2}/{content_hash}{ext}"
         
-        self.client.put_object(
-            bucket_name= self.bucket_name,
-            object_name= object_name ,
-            data = data_stream,
-            length= size ,
-            content_type= contetn_type
-        )
-        return f"{self.bucket_name}/{object_name}"
+    def upload_raw_file(self, object_name: str , file_bytes: bytes , contetn_type :str = "application/octet-stream") -> bool:
+        if not self.file_exists(object_name):
+            data_stream = io.BytesIO(file_bytes)
+            self.client.put_object(
+                bucket_name= self.bucket_name,
+                object_name= object_name ,
+                data = data_stream,
+                length= len(file_bytes) ,
+                content_type= contetn_type
+            )
+            return True
+        return False
     
     
     def get_raw_file(self, object_name : str) -> bytes :
-        response = self.client.get_object(self.bucket_name , object_name)
+        response = None
         try:
+            response = self.client.get_object(self.bucket_name, object_name)
             return response.read()
+        except S3Error as e:
+            raise FileNotFoundError(f"object_name:{object_name} not found! : {e}")
         finally:
-            response.close()
-            response.release_conn()
+            if response:
+                response.close()
+                response.release_conn()
+    
+    def file_exists(self, object_name: str) -> bool:
+        try:
+            self.client.stat_object(self.bucket_name, object_name)
+            return True
+        except S3Error:
+            return False
+        
+    def delete_file(self, object_name: str) -> None:
+        try:
+            self.client.remove_object(self.bucket_name, object_name)
+        except S3Error:
+            pass
+            
+            
+if __name__ == "__main__":
+    
+    a = MinIOAdapter()
+    
+    print(a.generate_object_path("dfhdjfdjkhfjjhjkhdjhajf", "sample.txt"))

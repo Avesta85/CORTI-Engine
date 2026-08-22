@@ -1,9 +1,18 @@
+from enum import StrEnum
 import os
 import json
+from griffe import Class
 import psycopg2
 from typing import List, Dict,Any
 
+from sqlalchemy import false
 
+
+class DocumentStatus(StrEnum):
+    PENDING = "PENDING"
+    FAILED = "FAILED"
+    PROCESSED = "PROCESSED"
+    
 
 class DBAdapter:
     def __init__(self, db_url: str | None = None) -> None:
@@ -12,21 +21,22 @@ class DBAdapter:
     def _get_connection(self):
         return psycopg2.connect(self.db_url)
     
-    def get_document_by_hash(self, content_hash: str) -> None | dict[str , Any]:
+    def get_document_by_hash(self, content_hash: str) ->dict[str , Any]:
         query = "SELECT * FROM doc.fn_get_document_by_hash(%s);"
         with self._get_connection() as conn:
             with conn.cursor() as cur:
                 cur.execute(query , (content_hash ,))
                 row = cur.fetchone()
                 if not row:
-                    return None
-                return{
+                    return {}
+                return {
                     "document_id": row[0],
                     "file_path": row[1],
                     "status": row[2],
                     "permission_level": row[3],
                     "metadata": row[4]
                 }
+                
     def upsert_document (
         self,
         file_path : str,
