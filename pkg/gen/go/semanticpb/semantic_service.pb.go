@@ -21,11 +21,71 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type FileAttachment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FileName      string                 `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	MimeType      string                 `protobuf:"bytes,2,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
+	Content       []byte                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FileAttachment) Reset() {
+	*x = FileAttachment{}
+	mi := &file_semantic_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileAttachment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileAttachment) ProtoMessage() {}
+
+func (x *FileAttachment) ProtoReflect() protoreflect.Message {
+	mi := &file_semantic_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileAttachment.ProtoReflect.Descriptor instead.
+func (*FileAttachment) Descriptor() ([]byte, []int) {
+	return file_semantic_service_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *FileAttachment) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *FileAttachment) GetMimeType() string {
+	if x != nil {
+		return x.MimeType
+	}
+	return ""
+}
+
+func (x *FileAttachment) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
 // ingestfile
 type IngestFileRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	TaskId          string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	RawContent      string                 `protobuf:"bytes,2,opt,name=raw_content,json=rawContent,proto3" json:"raw_content,omitempty"`
+	File            *FileAttachment        `protobuf:"bytes,2,opt,name=file,proto3" json:"file,omitempty"`
 	PermissionLevel int32                  `protobuf:"varint,3,opt,name=permission_level,json=permissionLevel,proto3" json:"permission_level,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -33,7 +93,7 @@ type IngestFileRequest struct {
 
 func (x *IngestFileRequest) Reset() {
 	*x = IngestFileRequest{}
-	mi := &file_semantic_service_proto_msgTypes[0]
+	mi := &file_semantic_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45,7 +105,7 @@ func (x *IngestFileRequest) String() string {
 func (*IngestFileRequest) ProtoMessage() {}
 
 func (x *IngestFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[0]
+	mi := &file_semantic_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -58,7 +118,7 @@ func (x *IngestFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IngestFileRequest.ProtoReflect.Descriptor instead.
 func (*IngestFileRequest) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{0}
+	return file_semantic_service_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *IngestFileRequest) GetTaskId() string {
@@ -68,11 +128,11 @@ func (x *IngestFileRequest) GetTaskId() string {
 	return ""
 }
 
-func (x *IngestFileRequest) GetRawContent() string {
+func (x *IngestFileRequest) GetFile() *FileAttachment {
 	if x != nil {
-		return x.RawContent
+		return x.File
 	}
-	return ""
+	return nil
 }
 
 func (x *IngestFileRequest) GetPermissionLevel() int32 {
@@ -83,16 +143,16 @@ func (x *IngestFileRequest) GetPermissionLevel() int32 {
 }
 
 type IngestFileResponse struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	StatusCode      int32                  `protobuf:"varint,1,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"`
-	ProcessedChunks int32                  `protobuf:"varint,2,opt,name=processed_chunks,json=processedChunks,proto3" json:"processed_chunks,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	SemanticStatusCode int32                  `protobuf:"varint,1,opt,name=semantic_status_code,json=semanticStatusCode,proto3" json:"semantic_status_code,omitempty"`
+	ProcessedChunks    int32                  `protobuf:"varint,2,opt,name=processed_chunks,json=processedChunks,proto3" json:"processed_chunks,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *IngestFileResponse) Reset() {
 	*x = IngestFileResponse{}
-	mi := &file_semantic_service_proto_msgTypes[1]
+	mi := &file_semantic_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -104,7 +164,7 @@ func (x *IngestFileResponse) String() string {
 func (*IngestFileResponse) ProtoMessage() {}
 
 func (x *IngestFileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[1]
+	mi := &file_semantic_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -117,12 +177,12 @@ func (x *IngestFileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IngestFileResponse.ProtoReflect.Descriptor instead.
 func (*IngestFileResponse) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{1}
+	return file_semantic_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *IngestFileResponse) GetStatusCode() int32 {
+func (x *IngestFileResponse) GetSemanticStatusCode() int32 {
 	if x != nil {
-		return x.StatusCode
+		return x.SemanticStatusCode
 	}
 	return 0
 }
@@ -140,13 +200,14 @@ type GetContextRequest struct {
 	TaskId          string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	QueryContent    string                 `protobuf:"bytes,2,opt,name=query_content,json=queryContent,proto3" json:"query_content,omitempty"`
 	PermissionLevel int32                  `protobuf:"varint,3,opt,name=permission_level,json=permissionLevel,proto3" json:"permission_level,omitempty"`
+	Attachments     []*FileAttachment      `protobuf:"bytes,4,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GetContextRequest) Reset() {
 	*x = GetContextRequest{}
-	mi := &file_semantic_service_proto_msgTypes[2]
+	mi := &file_semantic_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -158,7 +219,7 @@ func (x *GetContextRequest) String() string {
 func (*GetContextRequest) ProtoMessage() {}
 
 func (x *GetContextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[2]
+	mi := &file_semantic_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -171,7 +232,7 @@ func (x *GetContextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetContextRequest.ProtoReflect.Descriptor instead.
 func (*GetContextRequest) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{2}
+	return file_semantic_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetContextRequest) GetTaskId() string {
@@ -195,6 +256,13 @@ func (x *GetContextRequest) GetPermissionLevel() int32 {
 	return 0
 }
 
+func (x *GetContextRequest) GetAttachments() []*FileAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
 type GetContextResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RawContext    string                 `protobuf:"bytes,1,opt,name=raw_context,json=rawContext,proto3" json:"raw_context,omitempty"`
@@ -204,7 +272,7 @@ type GetContextResponse struct {
 
 func (x *GetContextResponse) Reset() {
 	*x = GetContextResponse{}
-	mi := &file_semantic_service_proto_msgTypes[3]
+	mi := &file_semantic_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -216,7 +284,7 @@ func (x *GetContextResponse) String() string {
 func (*GetContextResponse) ProtoMessage() {}
 
 func (x *GetContextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[3]
+	mi := &file_semantic_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -229,7 +297,7 @@ func (x *GetContextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetContextResponse.ProtoReflect.Descriptor instead.
 func (*GetContextResponse) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{3}
+	return file_semantic_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetContextResponse) GetRawContext() string {
@@ -244,13 +312,14 @@ type ProcessQueryRequest struct {
 	TaskId          string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	UserQuery       string                 `protobuf:"bytes,2,opt,name=user_query,json=userQuery,proto3" json:"user_query,omitempty"`
 	PermissionLevel int32                  `protobuf:"varint,3,opt,name=permission_level,json=permissionLevel,proto3" json:"permission_level,omitempty"`
+	Attachments     []*FileAttachment      `protobuf:"bytes,4,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ProcessQueryRequest) Reset() {
 	*x = ProcessQueryRequest{}
-	mi := &file_semantic_service_proto_msgTypes[4]
+	mi := &file_semantic_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +331,7 @@ func (x *ProcessQueryRequest) String() string {
 func (*ProcessQueryRequest) ProtoMessage() {}
 
 func (x *ProcessQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[4]
+	mi := &file_semantic_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +344,7 @@ func (x *ProcessQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessQueryRequest.ProtoReflect.Descriptor instead.
 func (*ProcessQueryRequest) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{4}
+	return file_semantic_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ProcessQueryRequest) GetTaskId() string {
@@ -299,6 +368,13 @@ func (x *ProcessQueryRequest) GetPermissionLevel() int32 {
 	return 0
 }
 
+func (x *ProcessQueryRequest) GetAttachments() []*FileAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
 type ProcessQueryResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
@@ -309,7 +385,7 @@ type ProcessQueryResponse struct {
 
 func (x *ProcessQueryResponse) Reset() {
 	*x = ProcessQueryResponse{}
-	mi := &file_semantic_service_proto_msgTypes[5]
+	mi := &file_semantic_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -321,7 +397,7 @@ func (x *ProcessQueryResponse) String() string {
 func (*ProcessQueryResponse) ProtoMessage() {}
 
 func (x *ProcessQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_semantic_service_proto_msgTypes[5]
+	mi := &file_semantic_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -334,7 +410,7 @@ func (x *ProcessQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessQueryResponse.ProtoReflect.Descriptor instead.
 func (*ProcessQueryResponse) Descriptor() ([]byte, []int) {
-	return file_semantic_service_proto_rawDescGZIP(), []int{5}
+	return file_semantic_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ProcessQueryResponse) GetToken() string {
@@ -355,28 +431,32 @@ var File_semantic_service_proto protoreflect.FileDescriptor
 
 const file_semantic_service_proto_rawDesc = "" +
 	"\n" +
-	"\x16semantic_service.proto\x12\vsemantic.v1\"x\n" +
+	"\x16semantic_service.proto\x12\vsemantic.v1\"d\n" +
+	"\x0eFileAttachment\x12\x1b\n" +
+	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x1b\n" +
+	"\tmime_type\x18\x02 \x01(\tR\bmimeType\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\fR\acontent\"\x88\x01\n" +
 	"\x11IngestFileRequest\x12\x17\n" +
-	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x1f\n" +
-	"\vraw_content\x18\x02 \x01(\tR\n" +
-	"rawContent\x12)\n" +
-	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\"`\n" +
-	"\x12IngestFileResponse\x12\x1f\n" +
-	"\vstatus_code\x18\x01 \x01(\x05R\n" +
-	"statusCode\x12)\n" +
-	"\x10processed_chunks\x18\x02 \x01(\x05R\x0fprocessedChunks\"|\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12/\n" +
+	"\x04file\x18\x02 \x01(\v2\x1b.semantic.v1.FileAttachmentR\x04file\x12)\n" +
+	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\"q\n" +
+	"\x12IngestFileResponse\x120\n" +
+	"\x14semantic_status_code\x18\x01 \x01(\x05R\x12semanticStatusCode\x12)\n" +
+	"\x10processed_chunks\x18\x02 \x01(\x05R\x0fprocessedChunks\"\xbb\x01\n" +
 	"\x11GetContextRequest\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
 	"\rquery_content\x18\x02 \x01(\tR\fqueryContent\x12)\n" +
-	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\"5\n" +
+	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\x12=\n" +
+	"\vattachments\x18\x04 \x03(\v2\x1b.semantic.v1.FileAttachmentR\vattachments\"5\n" +
 	"\x12GetContextResponse\x12\x1f\n" +
 	"\vraw_context\x18\x01 \x01(\tR\n" +
-	"rawContext\"x\n" +
+	"rawContext\"\xb7\x01\n" +
 	"\x13ProcessQueryRequest\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x1d\n" +
 	"\n" +
 	"user_query\x18\x02 \x01(\tR\tuserQuery\x12)\n" +
-	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\"M\n" +
+	"\x10permission_level\x18\x03 \x01(\x05R\x0fpermissionLevel\x12=\n" +
+	"\vattachments\x18\x04 \x03(\v2\x1b.semantic.v1.FileAttachmentR\vattachments\"M\n" +
 	"\x14ProcessQueryResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x1f\n" +
 	"\vis_finished\x18\x02 \x01(\bR\n" +
@@ -400,27 +480,31 @@ func file_semantic_service_proto_rawDescGZIP() []byte {
 	return file_semantic_service_proto_rawDescData
 }
 
-var file_semantic_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_semantic_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_semantic_service_proto_goTypes = []any{
-	(*IngestFileRequest)(nil),    // 0: semantic.v1.IngestFileRequest
-	(*IngestFileResponse)(nil),   // 1: semantic.v1.IngestFileResponse
-	(*GetContextRequest)(nil),    // 2: semantic.v1.GetContextRequest
-	(*GetContextResponse)(nil),   // 3: semantic.v1.GetContextResponse
-	(*ProcessQueryRequest)(nil),  // 4: semantic.v1.ProcessQueryRequest
-	(*ProcessQueryResponse)(nil), // 5: semantic.v1.ProcessQueryResponse
+	(*FileAttachment)(nil),       // 0: semantic.v1.FileAttachment
+	(*IngestFileRequest)(nil),    // 1: semantic.v1.IngestFileRequest
+	(*IngestFileResponse)(nil),   // 2: semantic.v1.IngestFileResponse
+	(*GetContextRequest)(nil),    // 3: semantic.v1.GetContextRequest
+	(*GetContextResponse)(nil),   // 4: semantic.v1.GetContextResponse
+	(*ProcessQueryRequest)(nil),  // 5: semantic.v1.ProcessQueryRequest
+	(*ProcessQueryResponse)(nil), // 6: semantic.v1.ProcessQueryResponse
 }
 var file_semantic_service_proto_depIdxs = []int32{
-	0, // 0: semantic.v1.SemanticService.IngestFile:input_type -> semantic.v1.IngestFileRequest
-	2, // 1: semantic.v1.SemanticService.GetContext:input_type -> semantic.v1.GetContextRequest
-	4, // 2: semantic.v1.SemanticService.ProcessQuery:input_type -> semantic.v1.ProcessQueryRequest
-	1, // 3: semantic.v1.SemanticService.IngestFile:output_type -> semantic.v1.IngestFileResponse
-	3, // 4: semantic.v1.SemanticService.GetContext:output_type -> semantic.v1.GetContextResponse
-	5, // 5: semantic.v1.SemanticService.ProcessQuery:output_type -> semantic.v1.ProcessQueryResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: semantic.v1.IngestFileRequest.file:type_name -> semantic.v1.FileAttachment
+	0, // 1: semantic.v1.GetContextRequest.attachments:type_name -> semantic.v1.FileAttachment
+	0, // 2: semantic.v1.ProcessQueryRequest.attachments:type_name -> semantic.v1.FileAttachment
+	1, // 3: semantic.v1.SemanticService.IngestFile:input_type -> semantic.v1.IngestFileRequest
+	3, // 4: semantic.v1.SemanticService.GetContext:input_type -> semantic.v1.GetContextRequest
+	5, // 5: semantic.v1.SemanticService.ProcessQuery:input_type -> semantic.v1.ProcessQueryRequest
+	2, // 6: semantic.v1.SemanticService.IngestFile:output_type -> semantic.v1.IngestFileResponse
+	4, // 7: semantic.v1.SemanticService.GetContext:output_type -> semantic.v1.GetContextResponse
+	6, // 8: semantic.v1.SemanticService.ProcessQuery:output_type -> semantic.v1.ProcessQueryResponse
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_semantic_service_proto_init() }
@@ -434,7 +518,7 @@ func file_semantic_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_semantic_service_proto_rawDesc), len(file_semantic_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

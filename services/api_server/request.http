@@ -21,3 +21,15 @@ Content-Type: application/json
 {
   "user_query": "چیزی درباره X بگو"
 }
+
+
+### Ingest File
+POST http://localhost:8080/v1/corti/memory/ingest
+Content-Type: multipart/form-data; boundary=----MyBoundary123
+
+------MyBoundary123
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+< ./sample.txt
+------MyBoundary123--

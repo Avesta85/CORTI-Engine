@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13\x61gent_service.proto\x12\x08\x61gent.v1\"0\n\nAskRequest\x12\x0e\n\x06prompt\x18\x01 \x01(\t\x12\x12\n\nmodel_name\x18\x02 \x01(\t\"1\n\x0b\x41skResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x13\n\x0bis_finished\x18\x02 \x01(\x08\x32\x44\n\x0c\x41gentService\x12\x34\n\x03\x41sk\x12\x14.agent.v1.AskRequest\x1a\x15.agent.v1.AskResponse0\x01\x42,Z*services/api_server/gen/pb/agentpb;agentpbb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13\x61gent_service.proto\x12\x08\x61gent.v1\"G\n\x0e\x46ileAttachment\x12\x11\n\tfile_name\x18\x01 \x01(\t\x12\x11\n\tmime_type\x18\x02 \x01(\t\x12\x0f\n\x07\x63ontent\x18\x03 \x01(\x0c\"0\n\nAskRequest\x12\x0e\n\x06prompt\x18\x01 \x01(\t\x12\x12\n\nmodel_name\x18\x02 \x01(\t\"1\n\x0b\x41skResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x13\n\x0bis_finished\x18\x02 \x01(\x08\x32\x44\n\x0c\x41gentService\x12\x34\n\x03\x41sk\x12\x14.agent.v1.AskRequest\x1a\x15.agent.v1.AskResponse0\x01\x42,Z*services/api_server/gen/pb/agentpb;agentpbb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,10 +32,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'agent_service_pb2', _global
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z*services/api_server/gen/pb/agentpb;agentpb'
-  _globals['_ASKREQUEST']._serialized_start=33
-  _globals['_ASKREQUEST']._serialized_end=81
-  _globals['_ASKRESPONSE']._serialized_start=83
-  _globals['_ASKRESPONSE']._serialized_end=132
-  _globals['_AGENTSERVICE']._serialized_start=134
-  _globals['_AGENTSERVICE']._serialized_end=202
+  _globals['_FILEATTACHMENT']._serialized_start=33
+  _globals['_FILEATTACHMENT']._serialized_end=104
+  _globals['_ASKREQUEST']._serialized_start=106
+  _globals['_ASKREQUEST']._serialized_end=154
+  _globals['_ASKRESPONSE']._serialized_start=156
+  _globals['_ASKRESPONSE']._serialized_end=205
+  _globals['_AGENTSERVICE']._serialized_start=207
+  _globals['_AGENTSERVICE']._serialized_end=275
 # @@protoc_insertion_point(module_scope)

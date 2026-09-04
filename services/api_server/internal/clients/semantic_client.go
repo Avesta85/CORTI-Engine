@@ -37,30 +37,34 @@ func NewSemanticClient(sematnic_service_addr string) (*SemanticClient, error) {
 
 }
 
-func (s *SemanticClient) IngestFile(ctx context.Context, task_id, raw_content string, permission_level int32) (*pb.IngestFileResponse, error) {
+func (s *SemanticClient) IngestFile(ctx context.Context, task_id string, attached_file *pb.FileAttachment, permission_level int32) (*pb.IngestFileResponse, error) {
+
 	req := &pb.IngestFileRequest{
 		TaskId:          task_id,
-		RawContent:      raw_content,
+		File:            attached_file,
 		PermissionLevel: permission_level,
 	}
 
 	return s.client.IngestFile(ctx, req)
 }
 
-func (s *SemanticClient) GetContext(ctx context.Context, task_id, query_content string, permission_level int32) (*pb.GetContextResponse, error) {
+func (s *SemanticClient) GetContext(ctx context.Context, task_id, query_content string, attached_files []*pb.FileAttachment, permission_level int32) (*pb.GetContextResponse, error) {
+
 	req := &pb.GetContextRequest{
 		TaskId:          task_id,
 		QueryContent:    query_content,
 		PermissionLevel: permission_level,
+		Attachments:     attached_files,
 	}
 	return s.client.GetContext(ctx, req)
 }
 
-func (s *SemanticClient) ProcessQuery(ctx context.Context, task_id, user_query string, permission_level int32) (pb.SemanticService_ProcessQueryClient, error) {
+func (s *SemanticClient) ProcessQuery(ctx context.Context, task_id, user_query string, attached_files []*pb.FileAttachment, permission_level int32) (pb.SemanticService_ProcessQueryClient, error) {
 	req := &pb.ProcessQueryRequest{
 		TaskId:          task_id,
 		UserQuery:       user_query,
 		PermissionLevel: permission_level,
+		Attachments:     attached_files,
 	}
 	return s.client.ProcessQuery(ctx, req)
 }

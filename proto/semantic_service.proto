@@ -4,15 +4,23 @@ package semantic.v1;
 
 option go_package = "services/api_server/gen/pb/semanticpb;semanticpb";
 
+// file attachment
+
+message FileAttachment {
+  string file_name = 1;
+  string mime_type = 2;
+  bytes content = 3;
+}
+
 // ingestfile
 message IngestFileRequest {
   string task_id = 1;
-  string raw_content = 2;
+  FileAttachment file = 2;
   int32 permission_level = 3;
 }
 
 message IngestFileResponse {
-  int32 status_code = 1;
+  int32 semantic_status_code = 1;
   int32 processed_chunks = 2;
 }
 
@@ -21,6 +29,7 @@ message GetContextRequest {
   string task_id = 1;
   string query_content = 2;
   int32 permission_level = 3;
+  repeated FileAttachment attachments = 4;
 }
 message GetContextResponse {
   string raw_context = 1;
@@ -32,6 +41,7 @@ message ProcessQueryRequest {
   string task_id = 1;
   string user_query = 2;
   int32 permission_level = 3;
+  repeated FileAttachment attachments = 4;
 }
 
 message ProcessQueryResponse {
