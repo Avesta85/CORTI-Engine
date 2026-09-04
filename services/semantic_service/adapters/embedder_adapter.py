@@ -35,3 +35,11 @@ class EmbedderAdapter:
     def get_embedding_batch(self, texts: list[str])-> list[list[float]]:
         
         return [self.get_embedding(text) for text in texts if text.strip()]
+    
+    
+    
+if __name__ == "__main__":
+    
+    emd = EmbedderAdapter()
+    
+    print(emd.get_embedding("hello"))

@@ -16,6 +16,7 @@ class DocumentStatus(StrEnum):
 
 class DBAdapter:
     def __init__(self, db_url: str | None = None) -> None:
+        #self.db_url = db_url or os.getenv("DATABASE_URL")
         self.db_url = db_url or os.getenv("DATABASE_URL")
         
     def _get_connection(self):

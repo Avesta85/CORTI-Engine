@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 import re
 from abc import ABC, abstractmethod
 from typing import Dict , Any , Optional
@@ -11,7 +12,7 @@ import html
 from charset_normalizer import from_bytes
 
 from adapters.ocr_adapter import BaseOCRAdapter , RapidOCRAdapter
-import fitz
+import pymupdf
 import pymupdf4llm
 
 
@@ -180,7 +181,7 @@ class PDFToMarkdownHandler(BaseExtractorHandler):
         self.ocr_fallback = ocr_fallback
         self.dpi = dpi
         
-    def _is_full_page_scan(self, page: fitz.Page , native_text_len: int)->bool:
+    def _is_full_page_scan(self, page: pymupdf.Page , native_text_len: int)->bool:
         page_area = page.rect.width * page.rect.height
         if page_area <= 0:
             return False
@@ -197,7 +198,7 @@ class PDFToMarkdownHandler(BaseExtractorHandler):
         
         
         
-    def _ocr_embedded_images(self, doc: fitz.Document , page: fitz.Page)->list[str]:
+    def _ocr_embedded_images(self, doc: pymupdf.Document , page: pymupdf.Page)->list[str]:
         if not self.ocr_fallback:
             return []
         
@@ -231,7 +232,7 @@ class PDFToMarkdownHandler(BaseExtractorHandler):
         return ocr_injections
         
     
-    def _rasterize_and_ocr(self, page: fitz.Page)-> tuple[str, float]:
+    def _rasterize_and_ocr(self, page: pymupdf.Page)-> tuple[str, float]:
         """Renders a PDF page to image bytes and runs OCR fallback."""
         
         if not self.ocr_fallback:
@@ -251,7 +252,7 @@ class PDFToMarkdownHandler(BaseExtractorHandler):
         scanned_pages :list[int] =[]
         
         try:
-            doc = fitz.open(stream= file_bytes, filetype="pdf")
+            doc = pymupdf.open(stream= file_bytes, filetype="pdf")
             total_pages = len(doc) 
             
             for page_idx in range(total_pages):
@@ -405,8 +406,67 @@ class DocumentExtractor:
         return handler.extract(file_bytes, file_ext=ext)
     
     
-    
+import sys , time , os
+
+def run_dynamic_extraction(samples_dir: str = "samples", output_dir: str = "extraction_results") -> None:
+    """
+    Dynamically scans samples_dir, extracts content for every discovered file,
+    and dumps Markdown outputs into output_dir.
+    """
+    samples_path = Path(samples_dir)
+    output_path = Path(output_dir)
+
+    if not samples_path.exists() or not samples_path.is_dir():
+        print(f"[-] Directory '{samples_path.resolve()}' does not exist. Creating directory...")
+        samples_path.mkdir(parents=True, exist_ok=True)
+        print(f"[!] Place your test files inside '{samples_path.resolve()}' and rerun.")
+        return
+
+    # Filter out subdirectories and hidden files (e.g. .DS_Store, .gitkeep)
+    discovered_files = sorted([f for f in samples_path.iterdir() if f.is_file() and not f.name.startswith(".")])
+
+    if not discovered_files:
+        print(f"[!] No files found inside '{samples_path.resolve()}'. Please add files to process.")
+        return
+
+    output_path.mkdir(parents=True, exist_ok=True)
+    extractor = DocumentExtractor()
+
+    print("=" * 80)
+    print(f"[*] DocumentExtractor initialized. Processing {len(discovered_files)} discovered file(s)...")
+    print("=" * 80)
+
+    for idx, file_path in enumerate(discovered_files, start=1):
+        print(f"\n[{idx}/{len(discovered_files)}] Processing: {file_path.name}")
+        try:
+            start_time = time.perf_counter()
+            file_bytes = file_path.read_bytes()
+            file_size_kb = len(file_bytes) / 1024
+
+            result: ExtractionResult = extractor.extract(
+                file_bytes=file_bytes,
+                file_name_or_ext=file_path.name
+            )
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
+
+            print(f"    [+] Status: Success ({elapsed_ms:.2f} ms)")
+            print(f"    [+] Size: {file_size_kb:.2f} KB")
+            print(f"    [+] Characters: {result.char_count}")
+            print(f"    [+] Quality Score: {result.quality_score:.2f}")
+            print(f"    [+] OCR Triggered: {result.is_scanned}")
+            print(f"    [+] Metadata: {result.metadata}")
+
+            output_file = output_path / f"{file_path.stem}_extracted.md"
+            output_file.write_text(result.markdown_content, encoding="utf-8")
+            print(f"    [+] Saved Markdown to: {output_file.name}")
+
+        except Exception as exc:
+            print(f"    [-] Extraction Failed: {type(exc).__name__} -> {exc}")
+
+    print("\n" + "=" * 80)
+    print(f"[*] Batch run completed. Results stored under: '{output_path.resolve()}'")
+    print("=" * 80)
+
 
 if __name__ == "__main__":
-    
-    print(chr(10))
+    run_dynamic_extraction(samples_dir="samples", output_dir="extraction_results")
