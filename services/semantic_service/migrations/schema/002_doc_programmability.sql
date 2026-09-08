@@ -95,7 +95,7 @@ $$;
 
 CREATE OR REPLACE FUNCTION doc.fn_update_document_status(
     p_document_id BIGINT,
-    p_status VARCHAR(32),
+    p_status VARCHAR(32)
 )
 RETURNS VOID
 LANGUAGE plpgsql
