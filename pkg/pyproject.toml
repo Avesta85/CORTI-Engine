@@ -1,0 +1,12 @@
+# pkg/pyproject.toml
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myproject-pkg"
+version = "0.1.0"
+dependencies = [
+    "protobuf",
+    "grpcio"
+]

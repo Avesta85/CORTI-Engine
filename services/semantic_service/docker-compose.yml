@@ -1,0 +1,32 @@
+services:
+  semantic_postgres:
+    image: pgvector/pgvector:pg16
+    container_name: semantic_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - semantic_pg_data:/var/lib/postgresql/data
+      - ./migrations/schema:/docker-entrypoint-initdb.d:ro
+
+  semantic_minio:
+    image: minio/minio:latest
+    container_name: semantic_minio
+    restart: unless-stopped
+    ports:
+      - "${MINIO_API_PORT}:9000"
+      - "${MINIO_CONSOLE_PORT}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+    command: server /data --console-address ":9001"
+    volumes:
+      - semantic_minio_data:/data
+
+volumes:
+  semantic_pg_data:
+  semantic_minio_data:
