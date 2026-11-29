@@ -2,8 +2,7 @@
 import concurrent.futures
 import grpc
 from handlers.api_server_handler import SemanticHandler
-import semantic_service_pb2_grpc as pb2_grpc
-
+import gen.python.semanticpb.semantic_service_pb2_grpc as pb2_grpc
 
 class SemanticServiceApplication:
     

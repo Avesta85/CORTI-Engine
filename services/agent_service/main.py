@@ -20,8 +20,9 @@ for p in GEN_PATHS:
         
 import agent_service_pb2_grpc as pb2_grpc
 from handlers.agent_handler import AgentHandler
-from core.agent import Agent
-os.environ["HTTPS_PROXY"] = "http://127.0.0.1:10808"
+
+if os.getenv("HTTPS_PROXY"):
+    os.environ["HTTPS_PROXY"] = os.environ["HTTPS_PROXY"]
 
 
 def serve():

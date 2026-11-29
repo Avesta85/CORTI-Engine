@@ -24,6 +24,8 @@ proto:
 		--grpc_python_out=pkg/gen/python/semanticpb \
 		proto/semantic_service.proto
 
+	touch pkg/__init__.py
+	touch pkg/gen/__init__.py
 	touch pkg/gen/python/__init__.py
 	touch pkg/gen/python/agentpb/__init__.py
 	touch pkg/gen/python/semanticpb/__init__.py

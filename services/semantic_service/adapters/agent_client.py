@@ -1,7 +1,5 @@
 import sys
 import os
-from turtle import mode
-from urllib import request
 import grpc
 
 

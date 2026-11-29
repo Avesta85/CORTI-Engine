@@ -8,6 +8,10 @@ env/
 .env.*
 !.env.example
 *.egg-info/
+*.egg
+.eggs/
+build/
+dist/
 .pytest_cache/
 
 bin/

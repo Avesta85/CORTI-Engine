@@ -28,13 +28,15 @@ class FixedSizeChunker:
         chunk_num = 0
         
         while start < text_len :
-            end = start + self.chunk_size
+            end = min(start + self.chunk_size, text_len)
             chunk_text = text[start:end].strip()
             
             if chunk_text:
                 chunks.append({
                     "chunk_num": chunk_num,
-                    "content": chunk_text
+                    "content": chunk_text,
+                    "start_char": start,
+                    "end_char": end,
                 })
                 chunk_num +=1
                 
